@@ -1,0 +1,22 @@
+name: Build TrimPlus (RootHide)
+
+on:
+  workflow_dispatch:   # 允许你在网页上手动触发
+
+jobs:
+  build:
+    runs-on: macos-latest   # 隐根编译也需要 macOS 运行器
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install RootHide Theos
+        run: |
+          bash -c "$(curl -fsSL https://raw.githubusercontent.com/roothide/theos/master/bin/install-theos)"
+        env:
+          THEOS: ${{ github.workspace }}/theos
+
+      - name: Build RootHide Package
+        run: |
+          make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide
